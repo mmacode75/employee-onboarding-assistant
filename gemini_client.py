@@ -10,8 +10,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from config import MODEL, TEMPERATURE
-load_dotenv()
+from config import MODEL, TEMPERATURE, BASE_DIR
+load_dotenv(BASE_DIR / ".env")
 
 def llamar_llm(
     prompt: str,
