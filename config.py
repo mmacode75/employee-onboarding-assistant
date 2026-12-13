@@ -17,3 +17,10 @@ MAX_HISTORY = 8  # 4 turnos = 4 pares usuario/asistente = 8 mensajes
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
+
+#Puntuaciones contexto
+KEYWORD_MATCH_WEIGHT=2.1
+MATCH_DEPARTAMENTO=1.4
+MATCH_EXACT_DAY=1.0
+MATCH_TAG_DAY=0.7
+MATCH_DAY_RANGE=0.5
