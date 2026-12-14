@@ -18,6 +18,9 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
 
+#Claves validas para el tipo mensaje en state
+VALID_MESSAGE_KEYS=["role", "text"]
+
 #Puntuaciones contexto
 KEYWORD_MATCH_WEIGHT=2.1
 MATCH_DEPARTAMENTO=1.4
