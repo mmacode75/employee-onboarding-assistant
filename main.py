@@ -38,7 +38,8 @@ def main() -> None:
 
     titulo("1) Chat — dev junior (Laura, día 1)")
     state = inicializar_estado(buscar_empleado("emp_01"), dia_onboarding=1)
-    imprimir_resultado(procesar_turno(state, "¿A qué canales de Slack tengo que unirme hoy?"))
+    resultado, state = procesar_turno(state, "¿A qué canales de Slack tengo que unirme hoy?")
+    imprimir_resultado(resultado)
 
     titulo("2) Checklist JSON — Laura (emp_01), día 1")
     imprimir_resultado(generar_checklist(buscar_empleado("emp_01"), dia=1))
@@ -46,7 +47,8 @@ def main() -> None:
     titulo("3) Mismo mensaje — comercial vs remoto UE")
     for emp_id in ("emp_02", "emp_03"):
         state = inicializar_estado(buscar_empleado(emp_id), dia_onboarding=2)
-        imprimir_resultado(procesar_turno(state, "¿Puedo trabajar un mes desde otro país?"))
+        resultado, state = procesar_turno(state, "¿Puedo trabajar un mes desde otro país?")
+        imprimir_resultado(resultado)
 
     titulo("4) Vulnerable vs seguro")
     demo_robustez()
