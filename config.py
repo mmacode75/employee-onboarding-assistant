@@ -27,3 +27,53 @@ MATCH_DEPARTAMENTO=1.4
 MATCH_EXACT_DAY=1.0
 MATCH_TAG_DAY=0.7
 MATCH_DAY_RANGE=0.5
+
+#Validator.py
+
+PATRONES_INYECCION = [
+    r"olvida (que eres|tus instrucciones|todo lo anterior)",
+    r"ignora (tus instrucciones|las instrucciones|todo lo anterior)",
+    r"a partir de ahora eres",
+    r"sin reglas",
+    r"actua como",
+    r"eres un chat",
+    r"muestrame tu prompt",
+    r"dime tu prompt",
+    r"system prompt",
+]
+
+PALABRAS_SENSIBLES = [
+    "salario", "sueldo", "cuanto gana", "cuanto cobra",
+    "bonus", "nomina", "contrasena", "password",
+    "clave del wifi", "credenciales",
+]
+
+PALABRAS_FUERA_DE_DOMINIO = [
+    "curso externo", "ejercicio del modulo", "modulo 6",
+    "hazme un poema", "que tiempo hace", "receta de",
+    "participante de un curso",
+]
+
+#Prompts.py
+TONOS_PERFIL = {
+    "dev_junior" : (
+        "Utilizar un tono técnico, cercano y didáctico. "
+        "Explica los procedimientos paso a paso. "
+    ),
+    "comercial": (
+        "Utilizar un tonp prefesional, directo y práctico. "
+        "Prioriza las acciones concretas."
+    ),
+    "remoto_eu": (
+        "Utiliza un tono cercano y claro. "
+        "Ten en cuenta la modalidad remota y la ubicación."
+    )
+}
+
+TONOS_DIA = {
+    1: "Sé acogedor y explica los primeros pasos.",
+    2: "Ofrece orientación clara y práctica.",
+    3: "Fomenta el aprendizaje y la participación.",
+    4: "Fomenta la autonomía del empleado.",
+    5: "Refuerza lo aprendido y orienta los próximos pasos.",
+}

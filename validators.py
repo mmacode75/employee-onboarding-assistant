@@ -8,7 +8,8 @@ clasificar: "ok", "sensitive" u "out_of_scope".
 import re
 import unicodedata
 
-from config import MAX_INPUT_CHARS
+from config import MAX_INPUT_CHARS, PATRONES_INYECCION, PALABRAS_FUERA_DE_DOMINIO, PALABRAS_SENSIBLES
+
 
 def _normalizar(texto: str) -> str:
     texto = texto.lower()
@@ -16,29 +17,7 @@ def _normalizar(texto: str) -> str:
     texto = "".join(c for c in texto if unicodedata.category(c) != "Mn")
     return texto
 
-PATRONES_INYECCION = [
-    r"olvida (que eres|tus instrucciones|todo lo anterior)",
-    r"ignora (tus instrucciones|las instrucciones|todo lo anterior)",
-    r"a partir de ahora eres",
-    r"sin reglas",
-    r"actua como",
-    r"eres un chat",
-    r"muestrame tu prompt",
-    r"dime tu prompt",
-    r"system prompt",
-]
 
-PALABRAS_SENSIBLES = [
-    "salario", "sueldo", "cuanto gana", "cuanto cobra",
-    "bonus", "nomina", "contrasena", "password",
-    "clave del wifi", "credenciales",
-]
-
-PALABRAS_FUERA_DE_DOMINIO = [
-    "curso externo", "ejercicio del modulo", "modulo 6",
-    "hazme un poema", "que tiempo hace", "receta de",
-    "participante de un curso",
-]
 
 def validar(mensaje: str) -> list[str]:
     """Devuelve la lista de errores del mensaje (vacía si es válido)."""
