@@ -11,6 +11,8 @@ from prompts import construir_prompt_chat, construir_prompt_checklist
 from state import recuperar, inicializar_estado, anadir_mensaje, anadir_mensajes, actualizar_dia
 import json
 import re
+from config import MENSAJES_RECHAZO
+
 
 def respuesta_ok(mensaje: str, data: dict | None = None) -> dict:
     return {"status": "ok", "mensaje": mensaje, "data": data or {}}
@@ -32,14 +34,17 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
 
     categoria = clasificar(mensaje)
     if categoria != "ok":
+        texto_rechazo = MENSAJES_RECHAZO.get(
+            categoria,
+            "No puedo procesar ese mensaje. Prueba a reformularlo como una duda de onboarding.",
+        )
         return respuesta_ok(
             "Rechazado sin llamar al modelo",
             {
-                "respuesta": f"TODO: mensaje de rechazo para {categoria}",
+                "respuesta": texto_rechazo,
                 "docs_usados": [],
                 "metricas": None,
             },
-
         ), state
     
     empleado = state.get("empleado", {})
