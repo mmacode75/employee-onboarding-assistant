@@ -27,7 +27,7 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     """
     errores = validar(mensaje)
     if errores:
-        return respuesta_error("Input rechazado", errores)
+        return respuesta_error("Input rechazado", errores), state
 
     categoria = clasificar(mensaje)
     if categoria != "ok":
