@@ -17,12 +17,14 @@ def construir_prompt_chat(
     dia: int,
     historial: list[dict],
     pregunta: str,
+    docs: list[dict],
+    faq: list[dict]
 ) -> str: 
     """Construye un prompt que hable con Gemini."""
     
     tono = obtener_tono(empleado, dia)
 
-    docs, faq = seleccionar_contexto(pregunta, empleado, dia)
+    
     texto_docs = "\n".join(
         f"[{doc['id']}] {doc['titulo']}: {doc['cuerpo']}"
         for doc in docs

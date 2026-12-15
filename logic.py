@@ -7,6 +7,8 @@ módulos. Mantened las firmas de procesar_turno y generar_checklist.
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
 from validators import clasificar, validar
+from prompts import construir_prompt_chat
+from state import recuperar, inicializar_estado, anadir_mensaje, anadir_mensajes, actualizar_dia
 
 
 def respuesta_ok(mensaje: str, data: dict | None = None) -> dict:
@@ -17,7 +19,7 @@ def respuesta_error(mensaje: str, errores: list[str]) -> dict:
     return {"status": "error", "mensaje": mensaje, "data": {"errores": errores}}
 
 
-def procesar_turno(state: dict, mensaje: str) -> dict:
+def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     """Procesa un turno de chat. Fail-closed: valida y clasifica antes de llamar al modelo.
 
     TODO (B, D3): prompt con <empleado>, <docs>, <historial> y <pregunta>,
@@ -36,21 +38,26 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
                 "docs_usados": [],
                 "metricas": None,
             },
-        )
 
+        ), state
+    
     empleado = state.get("empleado", {})
     dia = state.get("dia_onboarding", 1)
+    historial = recuperar(state)
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
-    prompt = f"TODO: prompt real con {len(docs)} docs y {len(faq)} FAQ\n\n{mensaje}"
+    prompt = construir_prompt_chat(empleado, dia, historial, mensaje, docs, faq)
     texto, metricas = llamar_llm(prompt)
+    
+    state, _ = anadir_mensaje({"role": "user", "text": mensaje}, state)
+   
+    state, _ = anadir_mensaje({"role": "assistant", "text": texto}, state)
 
-    state["messages"].append({"role": "user", "text": mensaje})
-    state["messages"].append({"role": "assistant", "text": texto})
+
     return respuesta_ok(
         "Turno completado",
         {"respuesta": texto, "docs_usados": [d["id"] for d in docs], "metricas": metricas},
-    )
+    ), state
 
 
 def generar_checklist(empleado: dict, dia: int) -> dict:
@@ -76,3 +83,28 @@ def generar_checklist(empleado: dict, dia: int) -> dict:
         "Checklist generado (stub)",
         {"checklist": checklist, "docs_usados": ["doc_it_02"], "metricas": None},
     )
+
+
+def main():
+    import json
+    from context import buscar_empleado
+
+    state = {
+        "empleado": buscar_empleado("emp_01"),
+        "dia_onboarding": 1,
+        "messages": []
+    }
+
+    mensaje = input("Introduce tu pregunta: ")
+
+    resultado, state = procesar_turno(state, mensaje)
+
+    print("\n--- RESULTADO ---\n")
+    print(json.dumps(resultado, indent=4, ensure_ascii=False))
+
+    print("\n--- HISTORIAL ---\n")
+    print(recuperar(state))
+
+
+if __name__ == "__main__":
+    main()
