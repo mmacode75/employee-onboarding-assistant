@@ -54,6 +54,11 @@ PALABRAS_FUERA_DE_DOMINIO = [
     "participante de un curso",
 ]
 
+MENSAJES_RECHAZO = {
+    "sensitive": "No puedo compartir datos sensibles de otras personas, como salarios o datos personales. Si necesitas algo de tu propio contrato, pregunta a RRHH.",
+    "out_of_scope": "Solo puedo ayudarte con temas de tu onboarding en Bridge SA. ¿Tienes alguna duda sobre tus primeros días, políticas o herramientas?",
+}
+
 #Prompts.py
 TONOS_PERFIL = {
     "dev_junior" : (
