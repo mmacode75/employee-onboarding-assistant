@@ -2,6 +2,7 @@
 
 import csv
 from statistics import mean
+from benchmark import ejecutar_benchmark
 
 from config import OUTPUT_DIR, MODELS, TEMPERATURE
 
@@ -132,3 +133,12 @@ if __name__ == "__main__":
     main()
 
 """
+def main():
+    resultados = ejecutar_benchmark()
+
+    guardar_csv(resultados)
+    generar_informe(resultados)
+
+
+if __name__ == "__main__":
+    main()
