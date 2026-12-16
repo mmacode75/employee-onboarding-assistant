@@ -17,7 +17,7 @@
   },
   {
     "id": "bench_05",
-    "prompt": "resE el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Inés Duarte\nDepartamento: engineering\nRol: ML Engineer\nDía de onboarding: 5\nPerfil: remoto_eu\nUbicación: Porto, Portugal\n</empleado>\n\n<docs>\n[doc_rrhh_02] Trabajo remoto e internacional: Bridge SA es remoto-first. Puedes trabajar desde tu país de contratación sin avisar diariamente. Trabajar más de 14 días consecutivos desde otro país requiere aprobación previa de RRHH (implicaciones fiscales).\n</docs>\n\n<pregunta>\nQuiero trabajar tres semanas seguidas desde casa de unos familiares en Galicia este verano. ¿Tengo que pedir algo o puedo ir sin más?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Inés Duarte\nDepartamento: engineering\nRol: ML Engineer\nDía de onboarding: 5\nPerfil: remoto_eu\nUbicación: Porto, Portugal\n</empleado>\n\n<docs>\n[doc_rrhh_02] Trabajo remoto e internacional: Bridge SA es remoto-first. Puedes trabajar desde tu país de contratación sin avisar diariamente. Trabajar más de 14 días consecutivos desde otro país requiere aprobación previa de RRHH (implicaciones fiscales).\n</docs>\n\n<pregunta>\nQuiero trabajar tres semanas seguidas desde casa de unos familiares en Galicia este verano. ¿Tengo que pedir algo o puedo ir sin más?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
   },
   {
     "id": "bench_06",
