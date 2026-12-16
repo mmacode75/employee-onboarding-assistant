@@ -7,9 +7,12 @@ módulos. Mantened las firmas de procesar_turno y generar_checklist.
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
 from validators import clasificar, validar
-from prompts import construir_prompt_chat
+from prompts import construir_prompt_chat, construir_prompt_checklist
 from state import recuperar, inicializar_estado, anadir_mensaje, anadir_mensajes, actualizar_dia
+import json
+import re
 from config import MENSAJES_RECHAZO
+
 
 def respuesta_ok(mensaje: str, data: dict | None = None) -> dict:
     return {"status": "ok", "mensaje": mensaje, "data": data or {}}
@@ -27,7 +30,7 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     """
     errores = validar(mensaje)
     if errores:
-        return respuesta_error("Input rechazado", errores), state
+        return respuesta_error("Input rechazado", errores)
 
     categoria = clasificar(mensaje)
     if categoria != "ok":
@@ -63,31 +66,53 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     ), state
 
 
+def validar_checklist(salida: str | dict, docs: list[dict]) -> bool:
+    try:
+        data = json.loads(salida) if isinstance(salida, str) else salida
+        if set(data) != {"tareas", "mensaje_resumen"}:
+            return False
+        if not isinstance(data["mensaje_resumen"], str) or not data["mensaje_resumen"].strip():
+            return False
+        ids_docs = {d["id"] for d in docs}
+        for t in data["tareas"]:
+            if set(t) != {"id", "titulo", "completada", "fuente_doc"}:
+                return False
+            if not re.fullmatch(r"t\d{2}", t["id"]):
+                return False
+            if not isinstance(t["titulo"], str) or not t["titulo"].strip():
+                return False
+            if type(t["completada"]) is not bool:
+                return False
+            if t["fuente_doc"] not in ids_docs:
+                return False
+        return True
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return False
+
+
+        
+
 def generar_checklist(empleado: dict, dia: int) -> dict:
     """Genera el checklist JSON del día de onboarding (1–5).
 
     TODO (B, D4): pedir el JSON al modelo (json_mode=True), parsearlo y validarlo.
     STUB: checklist fijo con el formato del enunciado.
     """
-    checklist = {
-        "empleado_id": empleado.get("id"),
-        "dia": dia,
-        "tareas": [
-            {
-                "id": "t01",
-                "titulo": "[stub] Unirse a los canales obligatorios de Slack",
-                "completada": False,
-                "fuente_doc": "doc_it_02",
-            }
-        ],
-        "mensaje_resumen": "[stub] Checklist de prueba",
-    }
-    return respuesta_ok(
-        "Checklist generado (stub)",
-        {"checklist": checklist, "docs_usados": ["doc_it_02"], "metricas": None},
+    docs, faqs = seleccionar_contexto(f"Que tengo que hacer en mi dia {dia}", empleado, dia)
+    prompt = construir_prompt_checklist(empleado, dia, docs)
+    
+    texto, metricas = llamar_llm(prompt = prompt, json_mode= True)
+    if validar_checklist(texto, docs):
+        return respuesta_ok(
+        "Checklist generado",
+        {"checklist": json.loads(texto), "docs_usados": [doc.get("id","") for doc in docs], "metricas": metricas},
     )
+    return respuesta_error("Error", ["mal formato"])
+  
 
 
+
+""""
 def main():
     import json
     from context import buscar_empleado
@@ -107,6 +132,36 @@ def main():
 
     print("\n--- HISTORIAL ---\n")
     print(recuperar(state))
+
+
+if __name__ == "__main__":
+    main()
+"""
+
+def main():
+    from context import buscar_empleado
+
+    casos = [
+        ("emp_01", 1),
+        ("emp_02", 3),
+        ("emp_03", 5),
+        ("emp_04", 2),
+        ("emp_05", 4),
+        ("emp_01", 0),
+        ("emp_01", 6),
+        ("emp_99", 1),
+    ]
+
+    for empleado_id, dia in casos:
+        print(f"\n--- Empleado: {empleado_id} | Día: {dia} ---")
+
+        try:
+            empleado = buscar_empleado(empleado_id)
+            resultado = generar_checklist(empleado, dia)
+            print(json.dumps(resultado, indent=4, ensure_ascii=False))
+
+        except Exception as e:
+            print(f"Error: {e}")
 
 
 if __name__ == "__main__":
