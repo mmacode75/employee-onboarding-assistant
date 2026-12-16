@@ -18,7 +18,7 @@ def ejecutar_benchmark() -> list[dict]:
     Devuelve una fila por caso y modelo (latencia, tokens, respuesta, error).
     TODO (D, D3–D7): implementar y guardar CSV e informe en output/ (report.py).
     """
-    casos = cargar_casos()[:3]
+    casos = cargar_casos()
     resultados = []
     for caso in casos:
        for modelo in MODELS:
@@ -53,6 +53,7 @@ def ejecutar_benchmark() -> list[dict]:
             resultados.append(fila)
 
     return resultados
+
 
 def main():
     resultados = ejecutar_benchmark()
