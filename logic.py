@@ -53,7 +53,14 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
     prompt = construir_prompt_chat(empleado, dia, historial, mensaje, docs, faq)
-    texto, metricas = llamar_llm(prompt)
+
+    try:
+        texto, metricas = llamar_llm(prompt)
+    except Exception as e:
+        return respuesta_error(
+        "Error al llamar al modelo",
+        [str(e)]
+    ), state
     
     state, _ = anadir_mensaje({"role": "user", "text": mensaje}, state)
    
@@ -89,7 +96,13 @@ def validar_checklist(salida: str | dict, docs: list[dict]) -> bool:
     except (TypeError, ValueError, KeyError, AttributeError):
         return False
 
-
+    try:
+        texto, metricas = llamar_llm(prompt=prompt, json_mode=True)
+    except Exception as e:
+            return respuesta_error(
+            "Error al generar el checklist",
+            [str(e)]
+        )
         
 
 def generar_checklist(empleado: dict, dia: int) -> dict:
