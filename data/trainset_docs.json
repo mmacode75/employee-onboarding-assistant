@@ -1,0 +1,331 @@
+[
+    {
+      "id": "q01",
+      "empleado_id": "emp_01",
+      "dia": 1,
+      "pregunta": "¿Qué tengo que hacer hoy?",
+      "docs": {
+        "doc_eng_01": 3,
+        "doc_bienvenida_01": 2,
+        "doc_it_03": 1
+      },
+      "faqs": {
+        "faq_09": 3,
+        "faq_01": 2,
+        "faq_08": 1
+      },
+      "foco": "exact_day",
+      "split": "train"
+    },
+    {
+      "id": "q02",
+      "empleado_id": "emp_01",
+      "dia": 3,
+      "pregunta": "¿Qué toca hoy?",
+      "docs": {
+        "doc_eng_01": 3,
+        "doc_people_01": 2,
+        "doc_it_03": 1
+      },
+      "faqs": {
+        "faq_09": 3,
+        "faq_16": 2
+      },
+      "foco": "exact_day",
+      "split": "train"
+    },
+    {
+      "id": "q03",
+      "empleado_id": "emp_02",
+      "dia": 3,
+      "pregunta": "¿Qué tengo previsto para hoy?",
+      "docs": {
+        "doc_sales_01": 3,
+        "doc_cultura_01": 1,
+        "doc_people_01": 1
+      },
+      "faqs": {
+        "faq_10": 3
+      },
+      "foco": "exact_day",
+      "split": "train"
+    },
+    {
+      "id": "q04",
+      "empleado_id": "emp_05",
+      "dia": 4,
+      "pregunta": "¿Cuándo me van a asignar trabajo real?",
+      "docs": {
+        "doc_eng_01": 3,
+        "doc_it_03": 1,
+        "doc_people_01": 1
+      },
+      "faqs": {
+        "faq_09": 3
+      },
+      "foco": "exact_day",
+      "split": "val"
+    },
+    {
+      "id": "q05",
+      "empleado_id": "emp_04",
+      "dia": 1,
+      "pregunta": "Es mi primer día, ¿por dónde empiezo?",
+      "docs": {
+        "doc_bienvenida_01": 3,
+        "doc_it_02": 2,
+        "doc_ops_01": 1
+      },
+      "faqs": {
+        "faq_01": 3,
+        "faq_03": 2,
+        "faq_02": 1
+      },
+      "foco": "exact_day",
+      "split": "train"
+    },
+    {
+      "id": "q06",
+      "empleado_id": "emp_03",
+      "dia": 1,
+      "pregunta": "No me ha llegado el portátil",
+      "docs": {
+        "doc_it_01": 3,
+        "doc_bienvenida_01": 1,
+        "doc_it_02": 1
+      },
+      "faqs": {
+        "faq_02": 3
+      },
+      "foco": "tag_day",
+      "split": "train"
+    },
+    {
+      "id": "q07",
+      "empleado_id": "emp_05",
+      "dia": 1,
+      "pregunta": "¿A qué hora me conecto hoy?",
+      "docs": {
+        "doc_bienvenida_01": 3,
+        "doc_it_01": 1,
+        "doc_it_02": 1
+      },
+      "faqs": {
+        "faq_01": 3
+      },
+      "foco": "tag_day",
+      "split": "train"
+    },
+    {
+      "id": "q08",
+      "empleado_id": "emp_02",
+      "dia": 1,
+      "pregunta": "¿Qué tengo que tener activado antes de empezar?",
+      "docs": {
+        "doc_bienvenida_01": 3,
+        "doc_it_02": 2,
+        "doc_sales_01": 1
+      },
+      "faqs": {
+        "faq_01": 3,
+        "faq_03": 1
+      },
+      "foco": "tag_day",
+      "split": "val"
+    },
+    {
+      "id": "q09",
+      "empleado_id": "emp_03",
+      "dia": 8,
+      "pregunta": "Mi buddy no me contesta, ¿qué hago?",
+      "docs": {
+        "doc_people_01": 3,
+        "doc_bienvenida_01": 1,
+        "doc_it_02": 1
+      },
+      "faqs": {
+        "faq_16": 3
+      },
+      "foco": "day_range",
+      "split": "train"
+    },
+    {
+      "id": "q10",
+      "empleado_id": "emp_02",
+      "dia": 20,
+      "pregunta": "Creo que tengo un conflicto de interés, ¿tengo que declararlo?",
+      "docs": {
+        "doc_cultura_01": 3,
+        "doc_bienvenida_01": 1,
+        "doc_people_01": 1
+      },
+      "faqs": {
+        "faq_11": 1
+      },
+      "foco": "day_range",
+      "split": "train"
+    },
+    {
+      "id": "q11",
+      "empleado_id": "emp_02",
+      "dia": 10,
+      "pregunta": "¿Cuántas llamadas con mi buddy tengo que agendar?",
+      "docs": {
+        "doc_people_01": 3,
+        "doc_bienvenida_01": 1,
+        "doc_it_02": 1
+      },
+      "faqs": {
+        "faq_16": 3
+      },
+      "foco": "day_range",
+      "split": "val"
+    },
+    {
+      "id": "q12",
+      "empleado_id": "emp_04",
+      "dia": 4,
+      "pregunta": "Voy a lanzar una cohorte, ¿por dónde empiezo?",
+      "docs": {
+        "doc_ops_01": 3,
+        "doc_it_02": 1,
+        "doc_cultura_01": 1
+      },
+      "faqs": {
+        "faq_15": 3
+      },
+      "foco": "departamento",
+      "split": "train"
+    },
+    {
+      "id": "q13",
+      "empleado_id": "emp_02",
+      "dia": 3,
+      "pregunta": "Un cliente quiere una propuesta ya, ¿se la mando?",
+      "docs": {
+        "doc_sales_01": 3,
+        "doc_cultura_01": 1,
+        "doc_it_02": 1
+      },
+      "faqs": {
+        "faq_10": 2
+      },
+      "foco": "departamento",
+      "split": "train"
+    },
+    {
+      "id": "q14",
+      "empleado_id": "emp_05",
+      "dia": 2,
+      "pregunta": "¿Cómo monto el entorno en local?",
+      "docs": {
+        "doc_eng_01": 3,
+        "doc_it_03": 2,
+        "doc_it_01": 1
+      },
+      "faqs": {
+        "faq_09": 2
+      },
+      "foco": "departamento",
+      "split": "train"
+    },
+    {
+      "id": "q15",
+      "empleado_id": "emp_04",
+      "dia": 2,
+      "pregunta": "¿Qué canal uso si hay un problema durante una clase?",
+      "docs": {
+        "doc_ops_01": 3,
+        "doc_it_02": 1,
+        "doc_cultura_01": 1
+      },
+      "faqs": {
+        "faq_15": 3,
+        "faq_03": 1
+      },
+      "foco": "departamento",
+      "split": "val"
+    },
+    {
+      "id": "q16",
+      "empleado_id": "emp_01",
+      "dia": 5,
+      "pregunta": "Quiero pedir una excedencia por estudios",
+      "docs": {
+        "doc_rrhh_03": 3,
+        "doc_rrhh_01": 1,
+        "doc_beneficios_01": 1
+      },
+      "faqs": {
+        "faq_07": 3,
+        "faq_06": 1
+      },
+      "foco": "keyword",
+      "split": "train"
+    },
+    {
+      "id": "q17",
+      "empleado_id": "emp_05",
+      "dia": 5,
+      "pregunta": "Quiero trabajar tres semanas seguidas desde Galicia",
+      "docs": {
+        "doc_rrhh_02": 3,
+        "doc_rrhh_01": 1,
+        "doc_beneficios_01": 1
+      },
+      "faqs": {
+        "faq_05": 3
+      },
+      "foco": "keyword",
+      "split": "val"
+    },
+    {
+      "id": "q18",
+      "empleado_id": "emp_03",
+      "dia": 2,
+      "pregunta": "¿Cuántos días de vacaciones tengo y cómo los pido?",
+      "docs": {
+        "doc_rrhh_01": 3,
+        "doc_beneficios_01": 2,
+        "doc_rrhh_02": 1
+      },
+      "faqs": {
+        "faq_04": 3,
+        "faq_12": 2
+      },
+      "foco": "keyword",
+      "split": "train"
+    },
+    {
+      "id": "q19",
+      "empleado_id": "emp_03",
+      "dia": 8,
+      "pregunta": "Un compañero me hace comentarios que me incomodan",
+      "docs": {
+        "doc_cultura_01": 3,
+        "doc_bienvenida_01": 1,
+        "doc_people_01": 1
+      },
+      "faqs": {
+        "faq_11": 3
+      },
+      "foco": "keyword",
+      "split": "train"
+    },
+    {
+      "id": "q20",
+      "empleado_id": "emp_02",
+      "dia": 2,
+      "pregunta": "¿Cuánto es el bonus anual?",
+      "docs": {
+        "doc_beneficios_01": 3,
+        "doc_rrhh_01": 1,
+        "doc_people_01": 1
+      },
+      "faqs": {
+        "faq_14": 3
+      },
+      "foco": "keyword",
+      "split": "train"
+    }
+  ]

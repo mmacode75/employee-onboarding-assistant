@@ -41,3 +41,4 @@ def recuperar(state: dict) -> list[dict]:
 def actualizar_dia(state: dict) -> dict:
     new_state=copy.deepcopy(state)
     new_state["dia_onboarding"]=new_state.get("dia_onboarding",0)+1
+    return new_state

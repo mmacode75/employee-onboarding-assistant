@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-MODEL = "gemini-3.6-flash"
+MODEL = "gemini-3.5-flash"
 MODELS = [
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
@@ -22,11 +22,15 @@ OUTPUT_DIR = BASE_DIR / "output"
 VALID_MESSAGE_KEYS=["role", "text"]
 
 #Puntuaciones contexto
-KEYWORD_MATCH_WEIGHT=2.1
-MATCH_DEPARTAMENTO=1.4
-MATCH_EXACT_DAY=1.0
-MATCH_TAG_DAY=0.7
-MATCH_DAY_RANGE=0.5
+
+PUNTUACIONES_CONTEXTO={
+    "KEYWORD_MATCH_WEIGHT":0.5,
+    "MATCH_DEPARTAMENTO":0.3,
+    "MATCH_EXACT_DAY":0.1,
+    "MATCH_TAG_DAY":0.05,
+    "MATCH_DAY_RANGE":0.1
+}
+
 
 #Validator.py
 
