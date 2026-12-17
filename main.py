@@ -10,7 +10,8 @@ from benchmark import ejecutar_benchmark
 from context import buscar_empleado, cargar_docs, cargar_faq
 from logic import generar_checklist, procesar_turno
 from seguridad import demo_robustez
-from state import inicializar_estado
+from state import inicializar_estado, actualizar_dia
+from aux_functions import mostrar, unpack_datos, elegir_empleado
 
 
 def titulo(texto: str) -> None:
@@ -32,7 +33,7 @@ def imprimir_resultado(r: dict) -> None:
         print(f"  docs_usados={data.get('docs_usados')}")
 
 
-def main() -> None:
+"""def main() -> None:
     titulo("0) Verificación de estructura (sin API)")
     print(f"  Docs: {len(cargar_docs())} | FAQ: {len(cargar_faq())}")
 
@@ -57,7 +58,58 @@ def main() -> None:
         titulo("5) Benchmark")
         filas = ejecutar_benchmark()
         print(f"  Filas: {len(filas)}")
+"""
 
+def mostrar_checklist(resp: dict) -> None:
+    datos = unpack_datos(resp, "checklist")
+    if not datos:
+        print("Error:", resp)
+        return
+    cl = datos["checklist"]
+    print("\nChecklist del día:")
+    for t in cl["tareas"]:
+        marca = "x" if t["completada"] else " "
+        print(f"  [{marca}] {t['id']} {t['titulo']}  ({t['fuente_doc']})")
+    print(f"\n{cl['mensaje_resumen']}")
+
+def main():
+    empleado = elegir_empleado()
+    if not empleado:
+        return
+    estado = inicializar_estado(empleado)
+    print(f"\nChat de onboarding con {empleado['nombre']}.")
+    print("Comandos: /dia (avanzar un día y ver su checklist) · /salir")
+
+    # Checklist del día inicial, antes de escribir ningún mensaje
+    dia = estado["dia_onboarding"]
+    print(f"\n-> Día {dia} de onboarding.")
+    try:
+        mostrar_checklist(generar_checklist(estado["empleado"], dia))
+    except Exception as e:
+        print("Error al generar el checklist:", e)
+
+    while True:
+        try:
+            msg = input(f"\n[Día {estado['dia_onboarding']}] Tú: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if not msg:
+            continue
+        if msg == "/salir":
+            break
+        if msg == "/dia":
+            estado = actualizar_dia(estado)
+            dia = estado["dia_onboarding"]
+            print(f"-> Ahora es el día {dia} de onboarding.")
+            try:
+                mostrar_checklist(generar_checklist(estado["empleado"], dia))
+            except Exception as e:
+                print("Error al generar el checklist:", e)
+            continue
+        resp, estado = procesar_turno(estado, msg)
+        mostrar(resp)
+
+    print("\nHasta luego.")
 
 if __name__ == "__main__":
     main()

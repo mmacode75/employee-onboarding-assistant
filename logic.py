@@ -9,6 +9,7 @@ from gemini_client import llamar_llm
 from validators import clasificar, validar
 from prompts import construir_prompt_chat, construir_prompt_checklist
 from state import recuperar, inicializar_estado, anadir_mensaje, anadir_mensajes, actualizar_dia
+
 import json
 import re
 from config import MENSAJES_RECHAZO
@@ -30,7 +31,7 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     """
     errores = validar(mensaje)
     if errores:
-        return respuesta_error("Input rechazado", errores)
+        return respuesta_error("Input rechazado", errores), state
 
     categoria = clasificar(mensaje)
     if categoria != "ok":
@@ -49,7 +50,7 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
     
     empleado = state.get("empleado", {})
     dia = state.get("dia_onboarding", 1)
-    historial = recuperar(state)
+    historial = state.get("messages",[])
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
     prompt = construir_prompt_chat(empleado, dia, historial, mensaje, docs, faq)
@@ -72,6 +73,49 @@ def procesar_turno(state: dict, mensaje: str) -> tuple[dict, dict]:
         {"respuesta": texto, "docs_usados": [d["id"] for d in docs], "metricas": metricas},
     ), state
 
+def procesar_turno_D1(state: dict, mensaje: str) -> tuple[dict, dict]:
+    """Demo 1: sin historial, sin seguridad, sin día y con prompt mínimo."""
+    empleado = state.get("empleado", {})
+    docs, _ = seleccionar_contexto(mensaje, empleado, -1)   # -1 = día no relevante
+
+    contexto = "\n".join(f"[{d['id']}] {d['cuerpo']}" for d in docs)
+    prompt = (
+        "Responde a la pregunta usando solo estos documentos.\n\n"
+        f"{contexto}\n\n"
+        f"Pregunta: {mensaje}"
+    )
+
+    try:
+        texto, metricas = llamar_llm(prompt)
+    except Exception as e:
+        return respuesta_error("Error al llamar al modelo", [str(e)]), state
+
+    return respuesta_ok(
+        "Turno completado",
+        {"respuesta": texto, "docs_usados": [d["id"] for d in docs], "metricas": metricas},
+    ), state
+
+def procesar_turno_D2(state: dict, mensaje: str) -> tuple[dict, dict]:
+    """Demo 2: prompt con <empleado>, <docs>, <historial> y <pregunta>, con día. Sin seguridad."""
+    empleado = state.get("empleado", {})
+    dia = state.get("dia_onboarding", 1)
+    historial = recuperar(state)
+    docs, faq = seleccionar_contexto(mensaje, empleado, dia)
+
+    prompt = construir_prompt_chat(empleado, dia, historial, mensaje, docs, faq)
+
+    try:
+        texto, metricas = llamar_llm(prompt)
+    except Exception as e:
+        return respuesta_error("Error al llamar al modelo", [str(e)]), state
+
+    state, _ = anadir_mensaje({"role": "user", "text": mensaje}, state)
+    state, _ = anadir_mensaje({"role": "assistant", "text": texto}, state)
+
+    return respuesta_ok(
+        "Turno completado",
+        {"respuesta": texto, "docs_usados": [d["id"] for d in docs], "metricas": metricas},
+    ), state
 
 def validar_checklist(salida: str | dict, docs: list[dict]) -> bool:
     try:

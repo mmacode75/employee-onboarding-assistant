@@ -6,6 +6,7 @@ documentos sin filtrar. Mantened la firma de seleccionar_contexto.
 
 import json
 import re
+import unicodedata
 
 from config import DATA_DIR, MAX_DOCS, MAX_FAQ, PUNTUACIONES_CONTEXTO, STOP_WORDS
 
@@ -86,12 +87,24 @@ def filtrar_por_dias(dia: int, faqs, docs, pesos=PUNTUACIONES_CONTEXTO) -> tuple
     return selected_faqs, selected_docs
 
 
+def clean(parte: str) -> str:
+    sin_acentos = []
+    for c in unicodedata.normalize("NFD", parte):
+        if unicodedata.category(c) == "Mn":                 
+            if c == "\u0303" and sin_acentos and sin_acentos[-1] in "nN":
+                sin_acentos.append(c)                     
+            continue
+        sin_acentos.append(c)
+    texto = unicodedata.normalize("NFC", "".join(sin_acentos))  
+    texto = re.sub(r"[^\w\s]", " ", texto)                      
+    return " ".join(texto.split())                              
+
 def filtrar_por_keywords(consulta: str, faqs, docs, pesos=PUNTUACIONES_CONTEXTO) -> tuple[list[tuple[dict, float]], list[tuple[dict, float]]]:
     selected_faqs=[]
     selected_docs=[]
-    palabrasC = set([p for p in consulta.lower().split(" ") if p and p not in STOP_WORDS])
+    palabrasC = set([p for p in clean(consulta).lower().split(" ") if p and p not in STOP_WORDS])
     for faq in faqs:
-        palabrasFaq = set([p.lower() for p in (faq.get("pregunta","")+" "+faq.get("respuesta_corta","")).lower().split() if p and p not in STOP_WORDS])
+        palabrasFaq = set([p.lower() for p in clean((faq.get("pregunta","")+" "+faq.get("respuesta_corta",""))).lower().split() if p and p not in STOP_WORDS])
         puntuacion=len(palabrasC & palabrasFaq)*0.5
         tags=faq.get("tags",[])
         for tag in tags:
@@ -102,7 +115,7 @@ def filtrar_por_keywords(consulta: str, faqs, docs, pesos=PUNTUACIONES_CONTEXTO)
             selected_faqs.append((faq, puntuacion))
 
     for doc in docs:
-        palabrasDoc = set([p for p in (doc.get("titulo","")+" "+doc.get("cuerpo","")).lower().split() if p and p not in STOP_WORDS])
+        palabrasDoc = set([p for p in clean((doc.get("titulo","")+" "+doc.get("cuerpo",""))).lower().split() if p and p not in STOP_WORDS])
         puntuacion=len(palabrasC & palabrasDoc)*0.5
         tags=doc.get("tags",[])
         for tag in tags:

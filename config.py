@@ -33,46 +33,45 @@ PUNTUACIONES_CONTEXTO={
     "MATCH_DAY_RANGE":0.202
 }
 
-STOP_WORDS={
-    # artículos
+STOP_WORDS = {
+    # articulos
     "el", "la", "los", "las", "un", "una", "unos", "unas", "lo", "al", "del",
     # preposiciones
     "a", "ante", "bajo", "con", "contra", "de", "desde", "durante", "en", "entre",
-    "hacia", "hasta", "para", "por", "según", "sin", "sobre", "tras",
+    "hacia", "hasta", "para", "por", "segun", "sin", "sobre", "tras",
     # conjunciones
     "y", "e", "o", "u", "ni", "pero", "sino", "aunque", "que", "porque", "pues",
     "si", "como", "cuando", "mientras",
     # pronombres
-    "yo", "tú", "tu", "él", "ella", "nosotros", "nosotras", "vosotros", "ellos", "ellas",
+    "yo", "tu", "ella", "nosotros", "nosotras", "vosotros", "ellos", "ellas",
     "me", "te", "se", "nos", "os", "le", "les", "mi", "mis", "tus", "su", "sus",
-    "nuestro", "nuestra", "nuestros", "nuestras", "mío", "mía", "tuyo", "suyo",
+    "nuestro", "nuestra", "nuestros", "nuestras", "mio", "mia", "tuyo", "suyo",
     "este", "esta", "esto", "estos", "estas", "ese", "esa", "eso", "esos", "esas",
     "aquel", "aquella", "aquello", "algo", "alguien", "alguno", "alguna", "algunos",
     "algunas", "ninguno", "ninguna", "nada", "nadie", "todo", "toda", "todos", "todas",
     "otro", "otra", "otros", "otras", "mismo", "misma", "cual", "cuales", "quien", "quienes",
-    # interrogativos (quedan vacíos de contenido en una pregunta)
-    "qué", "que", "cómo", "como", "cuándo", "cuando", "dónde", "donde", "cuál", "cuáles",
-    "quién", "quiénes", "cuánto", "cuánta", "cuántos", "cuántas", "por qué", "porqué",
+    # interrogativos
+    "donde", "cuanto", "cuanta", "cuantos", "cuantas",
     # adverbios frecuentes
-    "no", "sí", "ya", "muy", "más", "menos", "tan", "tanto", "también", "tampoco",
-    "solo", "sólo", "aquí", "ahí", "allí", "ahora", "luego", "después", "antes",
-    "siempre", "nunca", "bien", "mal", "así", "casi", "además", "entonces", "aún", "todavía",
+    "no", "ya", "muy", "mas", "menos", "tan", "tanto", "tambien", "tampoco",
+    "solo", "aqui", "ahi", "alli", "ahora", "luego", "despues", "antes",
+    "siempre", "nunca", "bien", "mal", "asi", "casi", "ademas", "entonces", "aun", "todavia",
     # verbos auxiliares y muy comunes
     "ser", "soy", "eres", "es", "somos", "sois", "son", "era", "fue", "sido", "sea",
-    "estar", "estoy", "estás", "está", "estamos", "están", "estaba", "estado",
-    "haber", "he", "has", "ha", "hemos", "han", "había", "hay", "habrá",
-    "tener", "tengo", "tienes", "tiene", "tenemos", "tienen", "tenía",
+    "estar", "estoy", "estamos", "estan", "estaba", "estado",
+    "haber", "he", "has", "ha", "hemos", "han", "habia", "hay", "habra",
+    "tener", "tengo", "tienes", "tiene", "tenemos", "tienen", "tenia",
     "hacer", "hago", "haces", "hace", "hacemos", "hacen",
     "ir", "voy", "vas", "va", "vamos", "van",
     "poder", "puedo", "puedes", "puede", "podemos", "pueden",
     "deber", "debo", "debes", "debe", "debemos", "deben",
     "querer", "quiero", "quieres", "quiere", "queremos", "quieren",
     "necesitar", "necesito", "necesitas", "necesita",
-    "saber", "sé", "sabes", "sabe",
+    "saber", "sabes", "sabe",
     # cuantificadores
     "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas",
-    "varios", "varias", "cada", "cualquier", "demás",
-    # muletillas de conversación
+    "varios", "varias", "cada", "cualquier", "demas",
+    # muletillas de conversacion
     "hola", "gracias", "favor", "vale", "bueno", "oye", "etc",
 }
 #Validator.py
