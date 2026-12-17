@@ -42,7 +42,7 @@ def calcular_media(filas: list[dict], campo: str):
     valores = [
         fila[campo]
         for fila in filas
-        if fila.get(campo) is not None
+                if isinstance(fila.get(campo), (int, float))
     ]
 
     return round(mean(valores), 2) if valores else None
