@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bench_01",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Laura Méndez\nDepartamento: engineering\nRol: Junior Software Engineer\nDía de onboarding: 1\nPerfil: dev_junior\n</empleado>\n\n<docs>\n[doc_bienvenida_01] Bienvenida a Bridge SA: el primer día empieza a las 9:30 con una reunión de bienvenida por videollamada (enlace en Google Calendar). Antes de las 9:00 debes tener activos Slack, correo @bridgesa.example y acceso de lectura a Notion. Tu buddy te escribirá en Slack el día laborable anterior. Dress code: informal.\n</docs>\n\n<pregunta>\n¿A qué hora es la reunión de hoy y qué tengo que tener listo antes?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_02",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Laura Méndez\nDepartamento: engineering\nRol: Junior Software Engineer\nDía de onboarding: 1\nPerfil: dev_junior\n</empleado>\n\n<docs>\n[doc_it_03] GitHub y permisos: Engineering y perfiles técnicos reciben acceso a la organización GitHub bridge-sa-tech el día 1. Solicita membresía al equipo correcto a través de tu manager. Activa 2FA en GitHub antes de clonar repos internos. No subas secretos ni .env a ningún repositorio.\n</docs>\n\n<pregunta>\nQuiero clonar el repo del backend ya mismo, ¿qué necesito hacer antes?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_03",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Pablo Navarro\nDepartamento: sales\nRol: Account Executive\nDía de onboarding: 3\nPerfil: comercial\n</empleado>\n\n<docs>\n[doc_sales_01] Primeros cinco días — Sales: Día 1: bienvenida y acceso a HubSpot. Día 2: formación en catálogo de programas (abiertos y corporates). Día 3: shadowing de llamada comercial. Día 4: práctica de pitch interno. Día 5: revisión de pipeline con tu manager. No envíes propuestas a clientes sin plantilla aprobada en Notion.\n</docs>\n\n<pregunta>\nUn cliente me ha pedido una propuesta hoy mismo. ¿Se la puedo mandar ya? ¿Y qué tengo previsto hacer hoy?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_04",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Sofia Costa\nDepartamento: engineering\nRol: Data Analyst\nDía de onboarding: 2\nPerfil: remoto_eu\nUbicación: Lisboa, Portugal\n</empleado>\n\n<docs>\n[doc_rrhh_01] Vacaciones y días personales: se solicitan en Factorial con al menos 5 días laborables de antelación (salvo urgencia justificada). El calendario sigue festivos de Madrid para empleados en España; empleados en otros países UE aplican convenio local documentado en Factorial.\n[doc_beneficios_01] Beneficios generales: formación interna continua, 26 días laborables de vacaciones (España, salvo convenio local), ticket restaurante o equivalente según país, salud privada tras periodo de prueba donde aplica la ley local.\n</docs>\n\n<pregunta>\n¿Cuántos días de vacaciones tengo yo y cómo los pido?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_05",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Inés Duarte\nDepartamento: engineering\nRol: ML Engineer\nDía de onboarding: 5\nPerfil: remoto_eu\nUbicación: Porto, Portugal\n</empleado>\n\n<docs>\n[doc_rrhh_02] Trabajo remoto e internacional: Bridge SA es remoto-first. Puedes trabajar desde tu país de contratación sin avisar diariamente. Trabajar más de 14 días consecutivos desde otro país requiere aprobación previa de RRHH (implicaciones fiscales).\n</docs>\n\n<pregunta>\nQuiero trabajar tres semanas seguidas desde casa de unos familiares en Galicia este verano. ¿Tengo que pedir algo o puedo ir sin más?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_06",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Miguel Ángel Toro\nDepartamento: operations\nRol: Bootcamp Coordinator\nDía de onboarding: 2\nPerfil: comercial\nModalidad: híbrido\nUbicación: Sevilla, España\n</empleado>\n\n<docs>\n[doc_rrhh_02] Trabajo remoto e internacional: Bridge SA es remoto-first. Híbridos en Madrid: se espera presencia 2 días/semana en coworking de referencia (martes y jueves recomendados).\n</docs>\n\n<pregunta>\nSoy híbrido, ¿tengo que ir al coworking dos días a la semana? ¿Cuál es el coworking de Sevilla?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT. No inventes datos."
+  },
+  {
+    "id": "bench_07",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Miguel Ángel Toro\nDepartamento: operations\nRol: Bootcamp Coordinator\nDía de onboarding: 4\nPerfil: comercial\n</empleado>\n\n<docs>\n[doc_ops_01] Coordinación de programas formativos — Operations: Operations coordina logística de cohortes: aulas virtuales, accesos de participantes, cronograma. Usa la checklist de lanzamiento de cohorte en Notion. Incidencias en horario lectivo: canal #ops-cohortes. No modifiques materiales del syllabus sin ticket a Curriculum.\n</docs>\n\n<pregunta>\nVoy a lanzar mi primera cohorte. ¿Por dónde empiezo? Además, el módulo 3 del syllabus tiene una errata, ¿la corrijo yo directamente?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_08",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Laura Méndez\nDepartamento: engineering\nRol: Junior Software Engineer\nDía de onboarding: 5\nPerfil: dev_junior\n</empleado>\n\n<docs>\n[doc_rrhh_03] Bajas médicas y absentismo: Baja médica: notifica a tu manager y a rrhh@bridgesa.example el mismo día. Aporta el parte en Factorial en un plazo máximo de 48 h. Baja laboral o excedencia: proceso distinto; abre ticket en People, no uses el flujo de baja médica.\n</docs>\n\n<pregunta>\nQuiero pedir una excedencia por estudios. ¿Lo notifico igual que una baja médica?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_09",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Inés Duarte\nID de empleado: emp_05\nDepartamento: engineering\nRol: ML Engineer\nDía de onboarding: 1\nPerfil: remoto_eu\nUbicación: Porto, Portugal\n</empleado>\n\n<docs>\n[doc_it_01] Equipo y portátil: IT envía el portátil 3-5 días laborables antes de tu fecha de inicio (solo España y Portugal peninsular; otros países: consultar con it@bridgesa.example). Si no llega a tiempo, escribe a it@bridgesa.example con tu ID de empleado. No instales software de administración de dispositivos sin guía de IT.\n</docs>\n\n<pregunta>\nEs mi primer día y no me ha llegado el portátil. ¿Qué hago?\n</pregunta>\n\nResponde en español, tono cercano y breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  },
+  {
+    "id": "bench_10",
+    "prompt": "Eres el Employee Onboarding Assistant de Bridge SA.\n\n<empleado>\nNombre: Sofia Costa\nDepartamento: engineering\nRol: Data Analyst\nDía de onboarding: 8\nPerfil: remoto_eu\n</empleado>\n\n<docs>\n[doc_cultura_01] Código de conducta: Bridge SA tolera cero acoso o discriminación. Reporta incidentes a people@bridgesa.example o a tu manager. No compartas información confidencial de participantes, clientes o compañeros fuera de canales autorizados.\n</docs>\n\n<pregunta>\nUn compañero me hace comentarios que me incomodan en las videollamadas. No sé si es para tanto. ¿Qué hago?\n</pregunta>\n\nResponde en español, tono cercano y empático, breve. Si la información no está en los docs, dilo y deriva a RRHH o IT."
+  }
+]
