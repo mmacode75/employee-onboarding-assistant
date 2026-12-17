@@ -29,6 +29,11 @@ Ejecutar la aplicación:
 
     python main.py
 
+Para las demás demos:
+
+    python demo1.py
+    python demo2.py
+
 ## Modelos y configuración
 
 Se usa `gemini-3.5-flash` en el chat y, para el benchmark, `gemini-3.6-flash` y `gemini-3.5-flash-lite`, con temperatura 0.2 porque interesa que las respuestas sobre onboarding sean estables y poco creativas, no que inventen políticas.
