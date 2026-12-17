@@ -2,16 +2,16 @@
 
 import csv
 from statistics import mean
-from benchmark import ejecutar_benchmark
+from benchmark import ejecutar_benchmark, ejecutar_benchmark_asistente
 
-from config import OUTPUT_DIR, MODELS, TEMPERATURE
+from config import OUTPUT_DIR, MODELS, TEMPERATURE, RESULTADOS_CSV_DIR, INFORME_BENCHMARK_DIR
 
 def guardar_csv(resultados: list[dict]) -> None:
     """Guarda los resultados del benchmark en un CSV."""
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    ruta = OUTPUT_DIR / "resultados_benchmark.csv"
+    ruta = OUTPUT_DIR / RESULTADOS_CSV_DIR
 
     campos = [
         "caso_id",
@@ -86,7 +86,7 @@ def generar_informe(resultados: list[dict]) -> None:
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    ruta = OUTPUT_DIR / "informe_benchmark.md"
+    ruta = OUTPUT_DIR / INFORME_BENCHMARK_DIR
     resumen = calcular_resumen(resultados)
 
     with ruta.open("w", encoding="utf-8") as f:
@@ -134,7 +134,7 @@ if __name__ == "__main__":
 
 """
 def main():
-    resultados = ejecutar_benchmark()
+    resultados = ejecutar_benchmark_asistente()
 
     guardar_csv(resultados)
     generar_informe(resultados)

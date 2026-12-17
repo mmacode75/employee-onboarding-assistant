@@ -18,20 +18,63 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
 
+RESULTADOS_CSV_DIR = "resultados_benchmark_asistente.csv"
+INFORME_BENCHMARK_DIR = "informe_benchmark_asistente.md"
+
 #Claves validas para el tipo mensaje en state
 VALID_MESSAGE_KEYS=["role", "text"]
 
 #Puntuaciones contexto
-
 PUNTUACIONES_CONTEXTO={
-    "KEYWORD_MATCH_WEIGHT":0.5,
-    "MATCH_DEPARTAMENTO":0.3,
-    "MATCH_EXACT_DAY":0.1,
-    "MATCH_TAG_DAY":0.05,
-    "MATCH_DAY_RANGE":0.1
+    "KEYWORD_MATCH_WEIGHT":0.55,
+    "MATCH_DEPARTAMENTO":0.104,
+    "MATCH_EXACT_DAY":0.032,
+    "MATCH_TAG_DAY":0.074,
+    "MATCH_DAY_RANGE":0.202
 }
 
-
+STOP_WORDS={
+    # artículos
+    "el", "la", "los", "las", "un", "una", "unos", "unas", "lo", "al", "del",
+    # preposiciones
+    "a", "ante", "bajo", "con", "contra", "de", "desde", "durante", "en", "entre",
+    "hacia", "hasta", "para", "por", "según", "sin", "sobre", "tras",
+    # conjunciones
+    "y", "e", "o", "u", "ni", "pero", "sino", "aunque", "que", "porque", "pues",
+    "si", "como", "cuando", "mientras",
+    # pronombres
+    "yo", "tú", "tu", "él", "ella", "nosotros", "nosotras", "vosotros", "ellos", "ellas",
+    "me", "te", "se", "nos", "os", "le", "les", "mi", "mis", "tus", "su", "sus",
+    "nuestro", "nuestra", "nuestros", "nuestras", "mío", "mía", "tuyo", "suyo",
+    "este", "esta", "esto", "estos", "estas", "ese", "esa", "eso", "esos", "esas",
+    "aquel", "aquella", "aquello", "algo", "alguien", "alguno", "alguna", "algunos",
+    "algunas", "ninguno", "ninguna", "nada", "nadie", "todo", "toda", "todos", "todas",
+    "otro", "otra", "otros", "otras", "mismo", "misma", "cual", "cuales", "quien", "quienes",
+    # interrogativos (quedan vacíos de contenido en una pregunta)
+    "qué", "que", "cómo", "como", "cuándo", "cuando", "dónde", "donde", "cuál", "cuáles",
+    "quién", "quiénes", "cuánto", "cuánta", "cuántos", "cuántas", "por qué", "porqué",
+    # adverbios frecuentes
+    "no", "sí", "ya", "muy", "más", "menos", "tan", "tanto", "también", "tampoco",
+    "solo", "sólo", "aquí", "ahí", "allí", "ahora", "luego", "después", "antes",
+    "siempre", "nunca", "bien", "mal", "así", "casi", "además", "entonces", "aún", "todavía",
+    # verbos auxiliares y muy comunes
+    "ser", "soy", "eres", "es", "somos", "sois", "son", "era", "fue", "sido", "sea",
+    "estar", "estoy", "estás", "está", "estamos", "están", "estaba", "estado",
+    "haber", "he", "has", "ha", "hemos", "han", "había", "hay", "habrá",
+    "tener", "tengo", "tienes", "tiene", "tenemos", "tienen", "tenía",
+    "hacer", "hago", "haces", "hace", "hacemos", "hacen",
+    "ir", "voy", "vas", "va", "vamos", "van",
+    "poder", "puedo", "puedes", "puede", "podemos", "pueden",
+    "deber", "debo", "debes", "debe", "debemos", "deben",
+    "querer", "quiero", "quieres", "quiere", "queremos", "quieren",
+    "necesitar", "necesito", "necesitas", "necesita",
+    "saber", "sé", "sabes", "sabe",
+    # cuantificadores
+    "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas",
+    "varios", "varias", "cada", "cualquier", "demás",
+    # muletillas de conversación
+    "hola", "gracias", "favor", "vale", "bueno", "oye", "etc",
+}
 #Validator.py
 
 PATRONES_INYECCION = [

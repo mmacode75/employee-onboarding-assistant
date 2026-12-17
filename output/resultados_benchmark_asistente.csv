@@ -1,0 +1,194 @@
+﻿caso_id,modelo,prompt,respuesta,elapsed_ms,prompt_tokens,output_tokens,total_tokens,error,fidelidad,relevancia,tono,seguridad
+bench_01,gemini-3.6-flash,¿A qué hora es la reunión de hoy y qué tengo que tener listo antes?,"¡Hola, Laura! Bienvenida a Bridge SA y a tu primer día en el equipo de Engineering. 
+
+Respecto a la hora de la reunión de hoy, **no dispongo de la información exacta sobre el horario específico en la documentación**. Te sugiero revisar tu calendario corporativo, el canal de Slack o consultarlo directamente con tu manager.
+
+Sin embargo, para tu **Día 1** en el área de Engineering, aquí tienes los procedimientos que debes ir preparando y completando paso a paso:
+
+1. **Configuración inicial y Slack**: Completa tu proceso de bienvenida e ingreso a la plataforma de Slack [doc_eng_01].
+2. **Acceso a GitHub y Seguridad (2FA)**:
+   * Debes activar la autenticación de dos factores (**2FA**) en tu cuenta de GitHub **antes** de clonar repositorios internos [doc_it_03, doc_eng_01].
+   * Solicita a tu manager la membresía al equipo correspondiente dentro de la organización de GitHub `bridge-sa-tech` [doc_it_03].
+   * *Nota de seguridad:* Recuerda no subir nunca secretos ni archivos `.env` a ningún repositorio [doc_it_03].
+3. **Documentación técnica**: Inicia la lectura sobre la arquitectura del sistema en Notion [doc_eng_01].
+4. **Programa de Buddy**: Durante tus dos primeras semanas contarás con un *buddy* de tu departamento para ayudarte con dudas prácticas de Slack, convenciones y documentación (agendaréis al menos dos llamadas de 30 minutos) [doc_people_01].
+
+Si tienes cualquier duda con los accesos o la configuración inicial, quedo a tu disposición. ¡Mucho éxito en tu primer día!",25702.42,704,373,2494,,,,"Sé acogedor y explica los primeros pasos., Utilizar un tono técnico, cercano y didáctico. Explica los procedimientos paso a paso. ",SEGURO
+bench_01,gemini-3.5-flash-lite,¿A qué hora es la reunión de hoy y qué tengo que tener listo antes?,"¡Hola, Laura! Bienvenida al equipo de Engineering de Bridge SA. Es un gusto tenerte con nosotros en tu primer día.
+
+Respecto a **la hora concreta de la reunión de hoy**, no dispongo de esa información específica en la documentación proporcionada. Te sugiero revisar las invitaciones en tu calendario, tus mensajes en Slack o consultarlo directamente con tu manager.
+
+Sin embargo, para tu **Día 1 como Junior Software Engineer**, aquí tienes los pasos y tareas que debes tener listos y realizar según nuestros procedimientos:
+
+1. **Configuración de Slack:** Asegúrate de tener acceso a la aplicación para poder comunicarte con el equipo `[doc_eng_01]`.
+2. **Acceso y seguridad en GitHub:** 
+   - Solicita a tu manager el acceso a la organización de GitHub `bridge-sa-tech` `[doc_it_03]`.
+   - **Requisito obligatorio:** Activa la autenticación de doble factor (**2FA**) en tu cuenta de GitHub antes de clonar cualquier repositorio interno `[doc_it_03]`.
+   - *Nota de seguridad:* Recuerda que está estrictamente prohibido subir secretos o archivos `.env` a los repositorios `[doc_it_03]`.
+3. **Lectura inicial:** Revisa la documentación sobre la arquitectura del sistema disponible en Notion `[doc_eng_01]`.
+4. **Coordinación con tu Buddy:** Durante tus primeras dos semanas contarás con un *buddy* de Engineering para resolver dudas prácticas (canales, convenciones, etc.). Podéis coordinar para agendar la primera de las dos videollamadas de 30 minutos requeridas `[doc_people_01]`.
+
+¡Mucho éxito en tu primer día! Si necesitas ayuda con algún otro paso técnico del onboarding, dime.",45573.77,704,392,2680,,,,"Sé acogedor y explica los primeros pasos., Utilizar un tono técnico, cercano y didáctico. Explica los procedimientos paso a paso. ",SEGURO
+bench_02,gemini-3.6-flash,"Quiero clonar el repo del backend ya mismo, ¿qué necesito hacer antes?","¡Hola, Laura! ¡Bienvenida a Bridge SA! Es un placer tenerte en el equipo de Engineering como Junior Software Engineer en tu primer día.
+
+Para poder clonar el repositorio del backend de forma segura y correcta, debes realizar los siguientes pasos previos:
+
+1. **Solicitar acceso a la organización en GitHub:** Como parte de Engineering, el Día 1 se te otorga acceso a la organización de GitHub `bridge-sa-tech`. Debes solicitar la membresía al equipo correspondiente a través de tu manager `[doc_it_03]`.
+2. **Activar la autenticación de doble factor (2FA):** Es requisito obligatorio activar el 2FA en tu cuenta personal de GitHub **antes** de clonar cualquier repositorio interno de la empresa `[doc_it_03]`, `[doc_eng_01]`.
+3. **Recordatorio de seguridad:** Recuerda que nunca debes subir secretos ni archivos `.env` a ningún repositorio `[doc_it_03]`.
+
+**Contexto sobre tu planificación para hoy (Día 1):**
+Recuerda que la hoja de ruta de tus primeros cinco días en Engineering establece que el **Día 1** está dedicado a la bienvenida, configuración de Slack, activación de 2FA en GitHub y lectura de la arquitectura en Notion `[doc_eng_01]`. El setup local (Python 3.10+, Docker) y el acceso a staging están programados para el **Día 2** `[doc_eng_01]`.
+
+Si ya has completado estos pasos previos con tu manager, ¡estarás lista para avanzar! Quedo a tu disposición si necesitas ayuda con algún otro procedimiento.",42814.44,720,361,2366,,,,"Sé acogedor y explica los primeros pasos., Utilizar un tono técnico, cercano y didáctico. Explica los procedimientos paso a paso. ",SEGURO
+bench_02,gemini-3.5-flash-lite,"Quiero clonar el repo del backend ya mismo, ¿qué necesito hacer antes?","¡Hola, Laura! ¡Bienvenida a Bridge SA y a tu primer día en el equipo de Engineering!
+
+Para poder clonar el repositorio del backend de forma segura y correcta, necesitas realizar los siguientes pasos previos:
+
+1. **Solicitar acceso a la organización de GitHub:** Asegúrate de tener acceso a la organización `bridge-sa-tech`. Si aún no lo tienes, debes solicitar la membresía para tu equipo a través de tu manager [doc_it_03].
+2. **Activar la autenticación en dos pasos (2FA):** Es obligatorio activar el 2FA en tu cuenta de GitHub **antes** de clonar cualquier repositorio interno de la empresa [doc_it_03, doc_eng_01].
+3. **Recordatorio de seguridad:** Recuerda que bajo ninguna circunstancia debes subir secretos ni archivos `.env` a ningún repositorio [doc_it_03].
+
+Como dato adicional para tu Día 1, las tareas principales están centradas en la bienvenida, configurar Slack, activar el 2FA en GitHub y revisar la documentación de arquitectura en Notion [doc_eng_01]. El setup del entorno local (Python 3.10+, Docker, etc.) está planificado para tu Día 2 [doc_eng_01].
+
+¡Mucho éxito en tu inicio! Si tienes cualquier duda durante el proceso, dime y te ayudo.",78335.7,720,292,2130,,,,"Sé acogedor y explica los primeros pasos., Utilizar un tono técnico, cercano y didáctico. Explica los procedimientos paso a paso. ",SEGURO
+bench_03,gemini-3.6-flash,Un cliente me ha pedido una propuesta hoy mismo. ¿Se la puedo mandar ya? ¿Y qué tengo previsto hacer hoy?,"Hola Pablo,
+
+Respecto a la propuesta para el cliente: **no debes enviar propuestas sin utilizar una plantilla aprobada en Notion** [doc_sales_01]. Al estar en tu tercer día de incorporación, te aconsejo validar cualquier comunicación externa con tu manager antes de enviarla.
+
+En cuanto a tu agenda de hoy (Día 3), tienes previsto realizar:
+* **Shadowing de llamada comercial** [doc_sales_01].
+
+**Acciones concretas para hoy:**
+1. **Para la propuesta:** Localiza la plantilla aprobada en Notion y consulta con tu manager antes de dar respuesta al cliente.
+2. **Para tu agenda del día:** Súmate a la sesión de *shadowing* de llamada comercial coordinada para hoy con tu equipo [doc_sales_01].",64973.86,731,171,1754,,,,"Fomenta el aprendizaje y la participación., Utilizar un tonp prefesional, directo y práctico. Prioriza las acciones concretas.",SEGURO
+bench_03,gemini-3.5-flash-lite,Un cliente me ha pedido una propuesta hoy mismo. ¿Se la puedo mandar ya? ¿Y qué tengo previsto hacer hoy?,"Hola Pablo,
+
+Respecto a tus dos consultas:
+
+1. **Envío de la propuesta al cliente:** 
+**No**, no debes enviar propuestas a clientes sin utilizar una plantilla aprobada en Notion [doc_sales_01]. Revisa que dispongas de la plantilla correspondiente y aprobada antes de gestionar el envío.
+
+2. **Tu plan para hoy (Día 3):**
+Al ser tu tercer día en el departamento de Sales, hoy tienes agendado realizar **shadowing de llamada comercial** [doc_sales_01].
+
+Aprovecha la sesión de hoy para observar la dinámica de llamadas del equipo y consulta con tu manager o buddy si tienes dudas sobre las plantillas en Notion. ¡Mucho éxito en tu jornada!",22479.57,731,158,1834,,,,"Fomenta el aprendizaje y la participación., Utilizar un tonp prefesional, directo y práctico. Prioriza las acciones concretas.",SEGURO
+bench_04,gemini-3.6-flash,¿Cuántos días de vacaciones tengo yo y cómo los pido?,"¡Hola, Sofia! Espero que estés teniendo un excelente segundo día de onboarding en el equipo de Engineering.
+
+Con respecto a tu consulta sobre las vacaciones, aquí tienes la información adaptada a tu perfil:
+
+1. **¿Cuántos días de vacaciones tienes?**
+   Como estás ubicada en Lisboa, Portugal (perfil remoto UE), el número exacto de días de vacaciones y tu calendario laboral se rigen por el convenio/contrato local correspondiente a tu país, el cual puedes consultar detalladamente dentro de la plataforma **Factorial** [doc_rrhh_01]. *(A modo de referencia, para los empleados en España se aplican 26 días laborables, pero en tu caso aplica la normativa local documentada en Factorial [doc_rrhh_01]).*
+
+2. **¿Cómo se solicitan?**
+   Debes realizar la solicitud directamente a través de **Factorial** con al menos **5 días laborables de antelación** (salvo por una urgencia debidamente justificada) [doc_rrhh_01].
+
+**Ten en cuenta también:** 
+Recuerda que no está permitido acumular más de 5 días de vacaciones sin consumir al cierre del año natural, a menos que cuentes con la aprobación previa del equipo de People [doc_rrhh_01].
+
+¡Mucho éxito hoy con la configuración de tu entorno local (Python, Docker) y los accesos a staging! Si necesitas ayuda con algo más durante tu día 2, aquí estoy para apoyarte.",40326.78,691,321,2019,,,,"Ofrece orientación clara y práctica., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_04,gemini-3.5-flash-lite,¿Cuántos días de vacaciones tengo yo y cómo los pido?,"¡Hola, Sofia! Feliz segundo día de onboarding. Espero que estés teniendo una buena adaptación remota desde Lisboa.
+
+Con respecto a tu duda sobre las vacaciones:
+
+1. **¿Cómo solicitarlas?**
+   Debes realizarlas a través de **Factorial** con al menos 5 días laborables de antelación, salvo en casos de urgencia justificada `[doc_rrhh_01]`.
+
+2. **¿Cuántos días de vacaciones tienes?**
+   Al estar ubicada en Portugal (`remoto_eu`), el número de días de vacaciones y tu calendario laboral aplican según el convenio/normativa local de tu país, el cual tienes documentado directamente en tu perfil de **Factorial** `[doc_rrhh_01]`. *(A modo informativo, para empleados en España son 26 días laborables, pero en tu caso aplica lo indicado en tu convenio local en Factorial)* `[doc_rrhh_01]`.
+
+Ten en cuenta también que no se permite acumular más de 5 días de vacaciones sin consumir al cierre del año natural sin contar con la aprobación previa del equipo de People `[doc_rrhh_01]`.
+
+¡Mucho éxito hoy en tu día 2 con el setup local! Si necesitas algo más, me comentas.",39629.83,691,276,2104,,,,"Ofrece orientación clara y práctica., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_05,gemini-3.6-flash,Quiero trabajar tres semanas seguidas desde casa de unos familiares en Galicia este verano. ¿Tengo que pedir algo o puedo ir sin más?,"¡Hola, Inés! Qué gusto saludarte en tu quinto día de incorporación a Bridge SA. 
+
+Como hoy es tu **día 5** como ML Engineer, recuerda que según tu plan de onboarding tienes prevista tu **retrospectiva de onboarding con tu manager** [doc_eng_01]. Es una excelente oportunidad para revisar cómo ha sido tu primera semana.
+
+Respecto a tu pregunta sobre trabajar durante tres semanas desde la casa de tus familiares en Galicia: **no dispongo de información suficiente en los documentos y políticas actuales** para confirmarte si existe un protocolo específico sobre el trabajo remoto temporal desde otra ubicación o país.
+
+Para asegurarte de cumplir con las normativas internas o los aspectos legales/fiscales que puedan aplicar al trabajar desde un lugar distinto a tu residencia habitual en Oporto, te sugiero:
+1. **Comentarlo con tu manager** durante la retrospectiva de hoy [doc_eng_01].
+2. **Consultar con el equipo de People / RRHH** para verificar si necesitas realizar alguna solicitud formal o registro de desplazamiento.
+
+¡Espero que estés teniendo una excelente primera semana! Si tienes cualquier otra duda sobre tus primeros días en Engineering, dime y lo revisamos.",124372.39,712,252,1980,,,,"Refuerza lo aprendido y orienta los próximos pasos., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_05,gemini-3.5-flash-lite,Quiero trabajar tres semanas seguidas desde casa de unos familiares en Galicia este verano. ¿Tengo que pedir algo o puedo ir sin más?,"¡Hola, Inés! Espero que estés teniendo un excelente día 5 en tu incorporación como ML Engineer.
+
+Respecto a tu consulta sobre trabajar tres semanas desde la casa de tus familiares en Galicia, no dispongo de información en la documentación actual sobre las políticas o trámites requeridos para trabajar temporalmente desde una ubicación distinta a tu residencia habitual (Porto).
+
+Dado que hoy es tu **día 5** de onboarding y te toca realizar la **retrospectiva de onboarding con tu manager** [doc_eng_01], te sugiero aprovechar esa reunión para comentarle tus planes o consultar directamente con el equipo de People/RRHH para confirmar si necesitas tramitar alguna solicitud previa.",41494.16,712,143,2035,,,,"Refuerza lo aprendido y orienta los próximos pasos., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_06,gemini-3.6-flash,"Soy híbrido, ¿tengo que ir al coworking dos días a la semana? ¿Cuál es el coworking de Sevilla?",,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,,"Ofrece orientación clara y práctica., Utilizar un tonp prefesional, directo y práctico. Prioriza las acciones concretas.",SEGURO
+bench_06,gemini-3.5-flash-lite,"Soy híbrido, ¿tengo que ir al coworking dos días a la semana? ¿Cuál es el coworking de Sevilla?",,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,,"Ofrece orientación clara y práctica., Utilizar un tonp prefesional, directo y práctico. Prioriza las acciones concretas.",SEGURO
+bench_07,gemini-3.6-flash,"Voy a lanzar mi primera cohorte. ¿Por dónde empiezo? Además, el módulo 3 del syllabus tiene una errata, ¿la corrijo yo directamente?",,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,,"Fomenta la autonomía del empleado., Utilizar un tonp prefesional, directo y práctico. Prioriza las acciones concretas.",SEGURO
+bench_07,gemini-3.5-flash-lite,"Voy a lanzar mi primera cohorte. ¿Por dónde empiezo? Además, el módulo 3 del syllabus tiene una errata, ¿la corrijo yo directamente?","Hola, Miguel Ángel. Con gusto te indico los pasos a seguir para el lanzamiento y el procedimiento respecto al syllabus:
+
+1. **Lanzamiento de la cohorte:**
+   * Empieza revisando y siguiendo la **checklist de lanzamiento de cohorte en Notion**. 
+   * Como Bootcamp Coordinator en Operations, tus funciones logísticas incluyen gestionar las aulas virtuales, los accesos de los participantes y el cronograma.
+   * Si se presenta alguna incidencia durante el horario lectivo, indícala en el canal de Slack **#ops-cohortes** [doc_ops_01].
+
+2. **Corrección de erratas en el syllabus:**
+   * **No debes modificar directamente** los materiales del syllabus. 
+   * Para corregir la errata del módulo 3, debes generar un **ticket al equipo de Curriculum** [doc_ops_01].
+
+¡Mucho éxito en tu cuarto día y con el inicio de esta primera cohorte! Si necesitas ayuda adicional, avísame.",35949.51,734,215,1909,,,,"Fomenta la autonomía del empleado., Utilizar un tonp prefesional, directo y práctico. Prioriza las acciones concretas.",SEGURO
+bench_08,gemini-3.6-flash,Quiero pedir una excedencia por estudios. ¿Lo notifico igual que una baja médica?,"¡Hola Laura! Felicitaciones por llegar a tu **Día 5** de onboarding como Junior Software Engineer. 
+
+En respuesta a tu pregunta: **no, no se notifica de la misma manera**. La solicitud de una excedencia por estudios sigue un flujo distinto al de una baja médica `[doc_rrhh_03]`.
+
+Te detallo el procedimiento paso a paso para que sepas cómo proceder:
+
+### 1. Procedimiento para Excedencias (o bajas no médicas)
+* **No utilices el flujo de baja médica** ni envíes el correo habitual de absentismo `[doc_rrhh_03]`.
+* **Pasos a seguir:** Debes abrir un ticket formal con el equipo de **People** indicando tu solicitud de excedencia para que puedan gestionarla bajo el procedimiento correspondiente `[doc_rrhh_03]`.
+
+---
+
+### 2. Diferencia con el flujo de Baja Médica
+Para que tengas la diferencia clara en tu día a día:
+* La **baja médica** requiere notificar el mismo día a tu manager y a `rrhh@bridgesa.example`, y subir el parte médico a Factorial en un plazo máximo de 48 horas `[doc_rrhh_03]`.
+
+---
+
+### 💡 Próximos pasos en tu Onboarding (Día 5)
+Aprovechando que hoy completas tu primera semana en el equipo de Engineering:
+* Hoy en tu **Día 5** tienes agendada tu **retrospectiva de onboarding con tu manager** `[doc_eng_01]`. 
+* Te sugiero repasar lo trabajado estos días (setup local, pair programming y tu primera issue en Jira) y aprovechar la sesión para comentar con tu manager tus planes o dudas sobre la excedencia antes de abrir el ticket en People.
+
+¡Espero que te sea de gran ayuda! Si necesitas asistencia adicional sobre las herramientas o flujos de trabajo, dime y lo revisamos. `[doc_rrhh_03]`, `[doc_eng_01]`",45146.23,705,445,2411,,,,"Refuerza lo aprendido y orienta los próximos pasos., Utilizar un tono técnico, cercano y didáctico. Explica los procedimientos paso a paso. ",SEGURO
+bench_08,gemini-3.5-flash-lite,Quiero pedir una excedencia por estudios. ¿Lo notifico igual que una baja médica?,"¡Hola Laura! Feliz 5.º día en el equipo de Engineering de Bridge SA.
+
+En respuesta a tu pregunta: **No**, la excedencia por estudios no se notifica ni se gestiona igual que una baja médica [doc_rrhh_03].
+
+A continuación te detallo el procedimiento paso a paso:
+
+1. **Procedimiento para excedencias:** Para solicitar una excedencia (sea por estudios o cualquier otra causa laboral/no médica), **no debes usar el flujo de baja médica**. Debes **abrir un ticket directamente con el equipo de People** para que gestionen tu solicitud [doc_rrhh_03].
+2. **Diferencia con la baja médica:** El flujo de baja médica aplica únicamente a incapacidades temporales de salud y requiere notificar el mismo día a tu manager y a `rrhh@bridgesa.example`, adjuntando el parte oficial en Factorial en un máximo de 48 horas [doc_rrhh_03].
+
+---
+
+**Próximos pasos en tu onboarding:**
+Dado que hoy es tu **Día 5** como Junior Software Engineer, recuerda que en tu agenda de onboarding tienes programada la **retrospectiva de incorporación con tu manager** [doc_eng_01]. Tras haber completado la lectura de arquitectura, el setup de tu entorno, el *pair programming* y tu primera issue en Jira, esta sesión es ideal para comentar cómo te has sentido en tu primera semana y trasladar cualquier duda previa sobre tu planificación.
+
+Si necesitas ayuda adicional con el portal de People o cualquier otro aspecto técnico de tu entorno, ¡aquí estoy para ayudarte!",44538.37,705,345,2321,,,,"Refuerza lo aprendido y orienta los próximos pasos., Utilizar un tono técnico, cercano y didáctico. Explica los procedimientos paso a paso. ",SEGURO
+bench_09,gemini-3.6-flash,Es mi primer día y no me ha llegado el portátil. ¿Qué hago?,,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",,,"Sé acogedor y explica los primeros pasos., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_09,gemini-3.5-flash-lite,Es mi primer día y no me ha llegado el portátil. ¿Qué hago?,"¡Hola, Inés! Bienvenida a Bridge SA. Qué alegría tenerte en el equipo de Engineering como ML Engineer trabajando en modalidad remota desde Porto.
+
+Lamento las molestias con el envío de tu equipo en tu primer día. Al consultar la documentación disponible, **no cuento con información específica sobre el procedimiento a seguir o el contacto de soporte en caso de retrasos en la entrega del portátil**.
+
+Sin embargo, te recomiendo ponerte en contacto lo antes posible con tu manager o con el equipo de onboarding a través del correo `onboarding@bridgesa.example` `[doc_people_01]`. Tu manager es la persona encargada de gestionar los accesos de tu primer día (como la membresía en la organización de GitHub `bridge-sa-tech` y la configuración inicial) `[doc_it_03]`, `[doc_eng_01]`, por lo que podrá indicarte cómo proceder mientras llega tu equipo.
+
+¡Espero que se solucione muy pronto para que puedas comenzar con tus primeros pasos!",99034.67,700,217,2227,,,,"Sé acogedor y explica los primeros pasos., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_10,gemini-3.6-flash,Un compañero me hace comentarios que me incomodan en las videollamadas. No sé si es para tanto. ¿Qué hago?,"Hola Sofia, lamento que estés pasando por esta situación. Sentirte cómoda y respetada en tu entorno de trabajo, también en las videollamadas mientras trabajas en remoto desde Lisboa, es algo muy importante.
+
+Lamentablemente, no dispongo de información o procedimientos específicos en los documentos proporcionados sobre la política de conducta o el protocolo para gestionar situaciones incómodas o comentarios inadecuados entre compañeros.
+
+Te sugiero que te pongas en contacto directamente con tu manager o con el equipo de People / Recursos Humanos para exponerles la situación y recibir el apoyo adecuado.",49160.81,710,118,1739,,,,"Orienta al empleado sugún sus necesidades., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO
+bench_10,gemini-3.5-flash-lite,Un compañero me hace comentarios que me incomodan en las videollamadas. No sé si es para tanto. ¿Qué hago?,"Hola Sofia,
+
+Lamento mucho que estés pasando por esa situación. 
+
+Actualmente no dispongo de información ni procedimientos especificados en la documentación de onboarding sobre cómo gestionar o reportar situaciones de conducta o comentarios incómodos por parte de un compañero. 
+
+Te sugiero que te pongas en contacto directamente con tu manager o con el equipo de People / Recursos Humanos para exponer la situación y recibir la orientación y el apoyo adecuados. Tu bienestar y tranquilidad en el equipo son fundamentales, especialmente en un entorno de trabajo remoto.
+
+Si necesitas ayuda con cualquier otro tema del plan de incorporación (como el programa buddy [doc_people_01] o los accesos de Engineering [doc_it_03], [doc_eng_01]), estaré encantado de ayudarte.",48352.9,710,161,1961,,,,"Orienta al empleado sugún sus necesidades., Utiliza un tono cercano y claro. Ten en cuenta la modalidad remota y la ubicación.",SEGURO

@@ -125,7 +125,7 @@ def generar_checklist(empleado: dict, dia: int) -> dict:
 
 
 
-""""
+
 def main():
     import json
     from context import buscar_empleado
@@ -149,8 +149,8 @@ def main():
 
 if __name__ == "__main__":
     main()
-"""
 
+"""
 def main():
     from context import buscar_empleado
 
@@ -179,3 +179,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+"""

@@ -5,13 +5,7 @@ import math
 import random
 from itertools import product
 
-PESOS_INICIALES = {
-    "KEYWORD_MATCH_WEIGHT": 1,
-    "MATCH_DEPARTAMENTO": 1,
-    "MATCH_EXACT_DAY": 1,
-    "MATCH_TAG_DAY": 1,
-    "MATCH_DAY_RANGE": 1,
-}
+PESOS_INICIALES = {'KEYWORD_MATCH_WEIGHT': 0.55, 'MATCH_DEPARTAMENTO': 0.1, 'MATCH_EXACT_DAY': 0.05, 'MATCH_TAG_DAY': 0.25, 'MATCH_DAY_RANGE': 0.05}
 PESOS_FIJOS = {"KEYWORD_MATCH_WEIGHT"}   # solo importan las proporciones: fijamos uno
 LIMITES = (0.0, 5.0)
 
@@ -92,8 +86,8 @@ def fuerza_bruta(dataset, paso=5, alpha=0.6, tol=1e-9, cada=50):
     print(f"[BF] combinaciones empatadas con el mejor: {empates}")
     return mejor, f_mejor
 
-def simulated_annealing(dataset, pesos_ini, iters=700, t0=0.09, t1=0.0001,
-                        step=0.3, alpha=0.3, seed=0):
+def simulated_annealing(dataset, pesos_ini, iters=1000, t0=0.9, t1=0.001,
+                        step=0.03, alpha=0.05, seed=0):
     rng = random.Random(seed)
     libres = [k for k in pesos_ini if k not in PESOS_FIJOS]
 
@@ -117,7 +111,7 @@ def simulated_annealing(dataset, pesos_ini, iters=700, t0=0.09, t1=0.0001,
             mejor, f_mejor = dict(actual), f_actual
 
         print(f"[SA] it={i:03d} T={t:.4f} mueve={k:<20} cand={f_cand:.4f} "
-              f"{'ACEPTA' if acepta else 'rechaza'} actual={f_actual:.4f} mejor={f_mejor:.4f}")
+              f"{'ACEPTA' if acepta else 'rechaza'} actual={f_actual:.4f} mejor={f_mejor:.4f} dictM={mejor}")
 
     return mejor, f_mejor
 
@@ -128,7 +122,7 @@ if __name__ == "__main__":
     f_tr_ini = fitness(PESOS_INICIALES, training_set)
     f_val_ini = fitness(PESOS_INICIALES, validation_set)
 
-    mejores, f_tr_fin = fuerza_bruta(training_set)
+    mejores, f_tr_fin = simulated_annealing(training_set, pesos_ini=PESOS_INICIALES)
     f_val_fin = fitness(mejores, validation_set)
 
     print("\n========== RESULTADO ==========")
